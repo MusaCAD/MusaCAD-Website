@@ -168,9 +168,7 @@ Every page is built to be understood without running JavaScript:
   computed at build time, and the nightly rebuild keeps it six months ahead.
 
 What the site says about platforms comes from `PLATFORM_SUPPORT` in
-[`src/data/site.ts`](src/data/site.ts): Windows and Linux are supported, macOS is
-a preview until the Metal renderer lands. Change it there and the download page,
-FAQ, structured data and `llms.txt` follow.
+[`src/data/site.ts`](src/data/site.ts): Windows, Linux and Apple-silicon Macs are supported. The Mac package needs macOS 12 or later. Keep the download page, FAQ, structured data and `llms.txt` in step with those facts.
 
 ### Regenerating images
 
@@ -370,3 +368,20 @@ it moving — there's an interactive support page at **[musacad.org/donate](http
 Site code: MIT (this website). **Musa CAD itself** is
 [LGPL-3.0-or-later](https://github.com/MusaCAD/MusaCAD).
 Logo © the MusaCAD project, used for identification.
+
+### Machining example
+
+The SHF08 shaft holder drawing comes from the wiki's committed
+`examples/shf08_shaft_holder.musa`. It is plotted by Musa CAD 0.10.0.
+Its generator uses FreeCAD and fabrication_pipeline v0.17.2; the site build does not. After changing it, build the wiki's examples and
+copy the drawing, PDF and SVG into this site:
+
+```sh
+(cd ../musacad_wiki && npm run render)
+node scripts/sync-machining-example.mjs ../musacad_wiki
+```
+
+The homepage links to the editable drawing, PDF and wiki guide. The model is
+SHF08 from the FreeCAD Parts Library, under CC BY 3.0. The derived drawing and
+previews retain that credit and are not CC0. Views and annotations were added
+for this example. The generator is LGPL-3.0-or-later.

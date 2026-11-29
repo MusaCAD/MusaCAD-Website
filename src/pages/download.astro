@@ -31,8 +31,8 @@ const sizeOf = (os: OS) => {
   return a ? formatBytes(a.size) : '—';
 };
 
-const title = 'Download Musa CAD — Free 2D CAD for Windows and Linux';
-const description = `Download Musa CAD ${version} for free: the Windows installer, a Linux AppImage or Flathub, and a macOS preview. No account and no license key.`;
+const title = 'Download Musa CAD — Free 2D CAD for Windows, Linux and Mac';
+const description = `Download Musa CAD ${version} for free: the Windows installer, a Linux AppImage or Flathub, and an Apple-silicon Mac app. No account and no license key.`;
 const crumbs = [{ name: 'Download', path: '/download/' }];
 
 const cards: {
@@ -63,11 +63,10 @@ const cards: {
   {
     os: 'macos',
     name: 'macOS',
-    badge: 'Preview',
     summary: 'Apple silicon, macOS 12 Monterey or later.',
     notes: [
-      "This is a preview. Musa CAD draws with OpenGL 4.5 and macOS stops at 4.1, so the drawing window can't open yet — the app tells you so when it starts. A Metal renderer is on the roadmap.",
-      'The command-line tools already work: open and check drawings, and plot them to PDF.',
+      "Draw, edit and print to PDF on your Mac. Open the DMG and drag MusaCAD.app into Applications.",
+      'The app is not Apple-notarized. After verifying the download, use Open Anyway in System Settings > Privacy & Security if macOS blocks it. Intel Macs are not supported by this package.',
     ],
   },
 ];
@@ -79,7 +78,7 @@ const label = (a: ReleaseAsset) =>
 <Page {title} {description} {crumbs}>
   <PageHeader eyebrow="Download" title="Download Musa CAD" {crumbs} wide>
     <p>
-      Free for Windows and Linux, with a macOS preview. No account, no license key, no
+      Free for Windows, Linux and Mac. No account, no license key, no
       trial — {version}{releasedOn && <> was released on {releasedOn}</>}.
     </p>
   </PageHeader>
@@ -154,18 +153,18 @@ const label = (a: ReleaseAsset) =>
     <h2 id="requirements" class="text-3xl font-semibold sm:text-4xl">System requirements</h2>
     <p class="mt-3 max-w-2xl text-lg text-ink-soft">
       Musa CAD draws on the GPU, so the one thing every machine needs is a graphics driver with
-      OpenGL 4.5 — which covers most graphics hardware from the last ten years.
+      OpenGL 4.1. The Mac app uses the driver supplied with macOS.
     </p>
     <div class="prose-doc mt-8 overflow-x-auto">
       <table>
         <caption class="sr-only">System requirements by platform</caption>
         <thead>
-          <tr><th scope="col"></th><th scope="col">Windows</th><th scope="col">Linux</th><th scope="col">macOS (preview)</th></tr>
+          <tr><th scope="col"></th><th scope="col">Windows</th><th scope="col">Linux</th><th scope="col">macOS</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">System</th><td>Windows 10 or 11</td><td>A recent 64-bit distribution</td><td>macOS 12 Monterey or later</td></tr>
           <tr><th scope="row">Processor</th><td>64-bit x86 (x86_64)</td><td>64-bit x86 (x86_64)</td><td>Apple silicon (M1 or newer)</td></tr>
-          <tr><th scope="row">Graphics</th><td>OpenGL 4.5 driver</td><td>OpenGL 4.5 (Mesa or the vendor driver)</td><td>Not yet — the drawing window waits on the Metal renderer</td></tr>
+          <tr><th scope="row">Graphics</th><td>OpenGL 4.1 driver</td><td>OpenGL 4.1 (Mesa or the vendor driver)</td><td>OpenGL 4.1, supplied with macOS</td></tr>
           <tr><th scope="row">Download</th><td>{sizeOf('windows')}</td><td>{sizeOf('linux')} (AppImage)</td><td>{sizeOf('macos')}</td></tr>
         </tbody>
       </table>

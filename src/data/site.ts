@@ -67,20 +67,15 @@ export const FLATPAK_STEPS = [
 
 export const LICENSE = 'LGPL-3.0-or-later';
 
-/**
- * Where Musa CAD runs, and how well. macOS is a preview: the app needs OpenGL 4.5
- * Core and macOS stops at 4.1, so the drawing viewport can't start there until the
- * Metal renderer on the roadmap lands — the command-line tools already work.
- * Say exactly this anywhere the platforms come up; it's the honest version.
- */
+/** Supported platforms for the current release. */
 export const PLATFORM_SUPPORT = [
   { os: 'windows', name: 'Windows', status: 'supported', detail: 'Windows 10 and 11, 64-bit' },
   { os: 'linux', name: 'Linux', status: 'supported', detail: '64-bit; AppImage or Flathub' },
-  { os: 'macos', name: 'macOS', status: 'preview', detail: 'Apple silicon, macOS 12+; command line only for now' },
+  { os: 'macos', name: 'macOS', status: 'supported', detail: 'Apple silicon, macOS 12 or later' },
 ] as const;
 
 /** What every machine needs, whichever platform. */
-export const GPU_REQUIREMENT = 'Graphics drivers with OpenGL 4.5';
+export const GPU_REQUIREMENT = 'Graphics drivers with OpenGL 4.1';
 
 /**
  * Last-resort release tag. Only ever shown when GitHub was unreachable at build
@@ -88,7 +83,7 @@ export const GPU_REQUIREMENT = 'Graphics drivers with OpenGL 4.5';
  * real tag comes from the API. Keep it roughly current, but it is not the
  * source of truth.
  */
-export const FALLBACK_RELEASE = 'v0.5.0';
+export const FALLBACK_RELEASE = 'v0.10.0';
 
 /* ========================================================================== */
 /* Release model                                                              */

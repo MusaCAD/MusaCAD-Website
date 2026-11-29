@@ -10,7 +10,7 @@ import { AUTOCAD_CONFIG_URL, COMMANDS_URL, ROADMAP_URL } from '../data/site';
 
 const title = 'Free AutoCAD Alternative for 2D Drafting — Musa CAD';
 const description =
-  "Musa CAD is a free, open-source AutoCAD alternative with AutoCAD's commands, ribbon, prompts and shortcuts, plus DWG and DXF, on Windows and Linux.";
+  "Musa CAD is a free, open-source AutoCAD alternative with AutoCAD's commands, ribbon, prompts and shortcuts, plus DWG and DXF, on Windows, Linux and Mac.";
 const crumbs = [{ name: 'AutoCAD alternative', path: '/autocad-alternative/' }];
 const base = import.meta.env.BASE_URL;
 
@@ -64,7 +64,7 @@ const rows: [string, string, string][] = [
   ['Account needed to use it', 'No', 'Yes, an Autodesk account'],
   ['Windows', 'Yes', 'Yes'],
   ['Linux', 'Yes — AppImage and Flathub', 'No'],
-  ['macOS', 'Preview (command line only so far)', 'Yes'],
+  ['macOS', 'Yes, Apple silicon and macOS 12+', 'Yes'],
   ['Command line, aliases and prompts', 'Yes, AutoCAD-style', 'Yes'],
   ['DXF', 'Read and write', 'Read and write'],
   ['DWG', 'Through the free ODA File Converter', 'Native'],
@@ -79,7 +79,6 @@ const notYet = [
   ['AutoLISP, VBA and plug-ins', 'There is no AutoLISP or plug-in API. The headless command line can check and plot drawings in scripts and CI.'],
   ['Every last option', 'Most draw, modify and annotate commands follow AutoCAD option for option; some settings are still on the list. The roadmap and the AutoCAD settings catalog say exactly which.'],
   ['DWG without a converter', 'DWG needs the free ODA File Converter (or LibreDWG). It runs as a separate program, which keeps Musa CAD free of closed code.'],
-  ['The drawing window on macOS', 'The macOS build is a preview: the command line works, and the drawing window waits on a Metal renderer.'],
 ];
 
 const shot = SCREENSHOTS[1]; // command entry at the cursor
@@ -90,7 +89,7 @@ const shot = SCREENSHOTS[1]; // command entry at the cursor
     <p>
       I built Musa CAD for people who draft in AutoCAD every day and don’t want to relearn their
       hands — or pay a subscription — to draw in 2D. The commands, ribbon, prompts and shortcuts are
-      where you expect them. It’s free, it’s open source, and it runs on Windows and Linux.
+      where you expect them. It’s free, it’s open source, and it runs on Windows, Linux and Mac.
     </p>
   </PageHeader>
 
@@ -197,7 +196,7 @@ const shot = SCREENSHOTS[1]; // command entry at the cursor
         <li>
           <p class="font-mono text-xs text-accent">01</p>
           <h3 class="mt-2 font-display text-lg font-semibold text-ink">Install Musa CAD</h3>
-          <p class="mt-1.5 text-ink-soft">The Windows installer, Flathub or the AppImage on Linux. No account.</p>
+          <p class="mt-1.5 text-ink-soft">The Windows installer, Linux packages or the Mac app. No account.</p>
         </li>
         <li>
           <p class="font-mono text-xs text-accent">02</p>

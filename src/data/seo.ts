@@ -68,6 +68,8 @@ export const KEYWORDS = [
   'floor plan software',
   'CAD for Linux',
   'CAD for Windows',
+  'CAD for Mac',
+  'CAD for Apple silicon',
 ];
 
 type Node = Record<string, unknown>;
@@ -113,10 +115,10 @@ export function siteGraph(catalog: Catalog): Node[] {
         'Musa CAD is a free, open-source 2D CAD application for technical, architectural and ' +
         "engineering drawings. It follows AutoCAD's ribbon, command line, prompts and shortcuts, " +
         'reads and writes DXF, opens and saves DWG through the free ODA File Converter, and runs ' +
-        'on Windows and Linux, with a macOS preview.',
+        'on Windows, Linux and macOS on Apple silicon.',
       applicationCategory: 'DesignApplication',
       applicationSubCategory: '2D computer-aided design (CAD) and drafting',
-      operatingSystem: 'Windows 10, Windows 11, Linux, macOS 12+ (preview)',
+      operatingSystem: 'Windows 10, Windows 11, Linux, macOS 12+ (Apple silicon)',
       softwareVersion: version,
       ...(catalog.published ? { dateModified: catalog.published } : {}),
       datePublished: '2026-06-23',
