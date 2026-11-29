@@ -371,8 +371,9 @@ Logo © the MusaCAD project, used for identification.
 
 ### Machining example
 
-The bearing housing drawing comes from the wiki's `examples/bearing-housing.py`.
-It is plotted by Musa CAD 0.10.0. After changing it, build the wiki's examples and
+The SHF08 shaft holder drawing comes from the wiki's committed
+`examples/shf08_shaft_holder.musa`. It is plotted by Musa CAD 0.10.0.
+Its generator uses FreeCAD and fabrication_pipeline v0.17.2; the site build does not. After changing it, build the wiki's examples and
 copy the drawing, PDF and SVG into this site:
 
 ```sh
@@ -380,5 +381,7 @@ copy the drawing, PDF and SVG into this site:
 node scripts/sync-machining-example.mjs ../musacad_wiki
 ```
 
-The homepage links to the editable drawing, PDF and wiki guide. These example
-files are also available under CC0.
+The homepage links to the editable drawing, PDF and wiki guide. The model is
+SHF08 from the FreeCAD Parts Library, under CC BY 3.0. The derived drawing and
+previews retain that credit and are not CC0. Views and annotations were added
+for this example. The generator is LGPL-3.0-or-later.
