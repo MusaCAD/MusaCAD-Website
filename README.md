@@ -168,9 +168,7 @@ Every page is built to be understood without running JavaScript:
   computed at build time, and the nightly rebuild keeps it six months ahead.
 
 What the site says about platforms comes from `PLATFORM_SUPPORT` in
-[`src/data/site.ts`](src/data/site.ts): Windows and Linux are supported, macOS is
-a preview until the Metal renderer lands. Change it there and the download page,
-FAQ, structured data and `llms.txt` follow.
+[`src/data/site.ts`](src/data/site.ts): Windows, Linux and Apple-silicon Macs are supported. The Mac package needs macOS 12 or later. Keep the download page, FAQ, structured data and `llms.txt` in step with those facts.
 
 ### Regenerating images
 
@@ -370,3 +368,17 @@ it moving — there's an interactive support page at **[musacad.org/donate](http
 Site code: MIT (this website). **Musa CAD itself** is
 [LGPL-3.0-or-later](https://github.com/MusaCAD/MusaCAD).
 Logo © the MusaCAD project, used for identification.
+
+### Machining example
+
+The bearing housing drawing comes from the wiki's `examples/bearing-housing.py`.
+It is plotted by Musa CAD 0.10.0. After changing it, build the wiki's examples and
+copy the drawing, PDF and SVG into this site:
+
+```sh
+(cd ../musacad_wiki && npm run render)
+node scripts/sync-machining-example.mjs ../musacad_wiki
+```
+
+The homepage links to the editable drawing, PDF and wiki guide. These example
+files are also available under CC0.

@@ -51,7 +51,7 @@ export const FAQS: Faq[] = [
     id: 'platforms',
     question: 'Does Musa CAD run on Windows, macOS and Linux?',
     answer:
-      "On Windows 10 and 11 and on 64-bit Linux, yes. macOS is a preview: Musa CAD draws with OpenGL 4.5 and macOS stops at 4.1, so the drawing window can't open there until the Metal renderer on the roadmap lands. The command-line tools already work on a Mac.",
+      "Yes. Musa CAD runs on Windows 10 and 11, 64-bit Linux, and Apple silicon Macs with macOS 12 or later. Draw, edit, save and print to PDF on all three platforms. The Mac download does not support Intel Macs.",
   },
   {
     id: 'three-d',
@@ -63,7 +63,7 @@ export const FAQS: Faq[] = [
     id: 'requirements',
     question: 'What computer do I need?',
     answer:
-      'A 64-bit PC with a graphics driver for OpenGL 4.5 — most graphics hardware from the last ten years, integrated graphics included. <a href="/download/#requirements">The system requirements</a> have the details.',
+      'A 64-bit PC with a graphics driver for OpenGL 4.1 — most graphics hardware from the last ten years, integrated graphics included. <a href="/download/#requirements">The system requirements</a> have the details.',
   },
   {
     id: 'privacy',
@@ -75,7 +75,7 @@ export const FAQS: Faq[] = [
     id: 'updates',
     question: 'How do I update Musa CAD?',
     answer:
-      'Musa CAD tells you in the status bar when a new version is out. On Windows, the Update window downloads, checks and installs it for you. From Flathub, it updates along with your other apps. For the AppImage and on macOS, download the new file.',
+      'Musa CAD shows an update icon beside command search when a new version is out. On Windows, the Update window downloads, checks and installs it for you. From Flathub, it updates along with your other apps. For the AppImage and on macOS, download the new file.',
   },
   {
     id: 'scripting',

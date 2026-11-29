@@ -1,0 +1,27 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section aria-labelledby="machining-example" class="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+  <p class="font-mono text-sm text-ink-faint">DRAWINGS FROM CODE</p>
+  <h2 id="machining-example" class="mt-3 font-display text-3xl font-semibold sm:text-4xl">From a Python program to an annotated drawing.</h2>
+  <p class="mt-4 max-w-3xl text-lg text-ink-soft">
+    A bearing housing with three views, a hatched section, dimensions, bore tolerances
+    and machining notes. Generated from Python and plotted by Musa CAD 0.10.0 on a plain sheet.
+  </p>
+  <figure class="mt-8 overflow-hidden rounded-2xl border border-line-strong bg-white">
+    <a href={`${base}examples/bearing-housing.pdf`} aria-label="Open the bearing housing PDF">
+      <img src={`${base}examples/bearing-housing.svg`} width="1191" height="842" loading="lazy" decoding="async"
+        alt="Bearing housing drawing with top and end views, section A-A, four counterbored holes, a stepped bore, dimensions, datum A and machining notes. No title block."
+        class="block h-auto w-full" />
+    </a>
+    <figcaption class="border-t border-line bg-paper-2 px-5 py-3 text-sm text-ink-soft">
+      Editable geometry and annotations, printed by Musa CAD. Download the drawing to try it on Windows, Linux or Mac.
+    </figcaption>
+  </figure>
+  <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-ink">
+    <a class="underline underline-offset-4" href={`${base}examples/bearing-housing.musa`} download>Download the drawing</a>
+    <a class="underline underline-offset-4" href={`${base}examples/bearing-housing.pdf`}>Open the PDF</a>
+    <a class="underline underline-offset-4" href="https://wiki.musacad.org/scripting/bearing-housing/">See the Python example</a>
+  </div>
+</section>
