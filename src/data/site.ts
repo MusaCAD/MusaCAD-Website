@@ -30,6 +30,7 @@ export const RELEASE_LOOKBACK = 10;
  * exist for them rather than being dumped on the releases page.
  */
 export const RELEASES_API = `${REPO_API}/releases?per_page=${RELEASE_LOOKBACK}`;
+export const WIKI_URL = 'https://wiki.musacad.org/';
 export const ARCHITECTURE_URL = `${REPO_URL}/blob/main/docs/ARCHITECTURE.md`;
 export const BUILD_URL = `${REPO_URL}/blob/main/docs/BUILD.md`;
 export const ISSUES_URL = `${REPO_URL}/issues`;

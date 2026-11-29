@@ -5,6 +5,7 @@
 // No JS — purely presentational (the global [data-donate] handler is not needed here).
 import {
   REPO_URL,
+  WIKI_URL,
   RELEASES_URL,
   ARCHITECTURE_URL,
   BUILD_URL,
@@ -32,6 +33,7 @@ const product = [
 
 // External project links — all open in a new tab with rel="noopener".
 const project = [
+  { label: 'Documentation wiki', href: WIKI_URL },
   { label: 'GitHub', href: REPO_URL },
   { label: 'Releases', href: RELEASES_URL },
   { label: 'Flathub', href: FLATHUB_URL },

@@ -381,7 +381,9 @@ copy the drawing, PDF and SVG into this site:
 node scripts/sync-machining-example.mjs ../musacad_wiki
 ```
 
-The homepage links to the editable drawing, PDF and wiki guide. The model is
+The homepage has a compact link to the wiki guide, where readers can find the
+editable drawing and PDF. The main menu, footer and download section link to the
+documentation wiki. The model is
 SHF08 from the FreeCAD Parts Library, under CC BY 3.0. The derived drawing and
 previews retain that credit and are not CC0. Views and annotations were added
 for this example. The generator is LGPL-3.0-or-later.
