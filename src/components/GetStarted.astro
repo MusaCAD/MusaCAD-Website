@@ -2,11 +2,11 @@
 // GET STARTED / BUILD — id="download".
 // A faux-terminal code block with the verbatim build commands + a working copy
 // button, the verbatim build prerequisites, platform badges (Linux, Windows,
-// and macOS), a "Read BUILD.md" ghost link, and the download CTA.
+// and macOS), a documentation link, and the download CTA.
 // Copy is accurate to the VERBATIM FACTS; only a gentle reveal animation is used.
 import SectionHeading from './SectionHeading.astro';
 import DownloadCTA from './DownloadCTA.astro';
-import { BUILD_URL, LICENSE } from '../data/site';
+import { WIKI_URL, LICENSE } from '../data/site';
 
 // The three build commands, kept as data so the copy button and the rendered
 // lines stay in sync. Joined with newlines when copied to the clipboard.
@@ -181,7 +181,7 @@ const PREREQS = [
       <div class="flex flex-col gap-3">
         <DownloadCTA>
           <a
-            href={BUILD_URL}
+            href={WIKI_URL}
             target="_blank"
             rel="noopener"
             class="btn btn-ghost px-5 py-3 text-[0.97rem]"
@@ -190,7 +190,7 @@ const PREREQS = [
               <path d="M5 4h9l5 5v11a0 0 0 0 1 0 0H5a0 0 0 0 1 0 0V4Z" stroke-linejoin="round"></path>
               <path d="M14 4v5h5M8.5 13.5 11 16l4.5-4.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
-            Read BUILD.md
+            Read the documentation
           </a>
         </DownloadCTA>
 

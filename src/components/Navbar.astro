@@ -7,7 +7,7 @@
 // the [data-gh-stars] / [data-gh-tag] hooks, so they don't go stale between
 // deploys.
 import { getSnapshot } from '../data/github';
-import { REPO_URL, RELEASES_URL, formatStars } from '../data/site';
+import { REPO_URL, RELEASES_URL, WIKI_URL, formatStars } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 
@@ -21,6 +21,7 @@ const links = [
   { label: 'Features', href: sect('#features') },
   { label: 'Download', href: `${base}download/` },
   { label: 'AutoCAD alternative', href: `${base}autocad-alternative/` },
+  { label: 'Docs', href: WIKI_URL },
   { label: 'FAQ', href: `${base}faq/` },
 ];
 // Mark the link for the page we're on (screen readers announce it).
@@ -94,7 +95,7 @@ const starLabel = stars && stars > 0 ? formatStars(stars) : 'Star';
         href={RELEASES_URL}
         target="_blank"
         rel="noopener"
-        class="hidden items-center gap-1.5 rounded-lg border border-line-strong bg-paper-2 px-3 py-2 text-sm text-ink transition-colors hover:border-ink/30 lg:inline-flex"
+        class="hidden items-center gap-1.5 rounded-lg border border-line-strong bg-paper-2 px-3 py-2 text-sm text-ink transition-colors hover:border-ink/30 xl:inline-flex"
       >
         Releases
         <span data-gh-tag class="font-mono text-[0.7rem] text-ink-faint">{catalog.latest}</span>

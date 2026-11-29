@@ -1,33 +1,13 @@
 ---
-const base = import.meta.env.BASE_URL;
+import { WIKI_URL } from '../data/site';
 ---
 
-<section aria-labelledby="machining-example" class="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-  <p class="font-mono text-sm text-ink-faint">DRAWINGS FROM CODE</p>
-  <h2 id="machining-example" class="mt-3 font-display text-3xl font-semibold sm:text-4xl">From a Python program to an annotated drawing.</h2>
-  <p class="mt-4 max-w-3xl text-lg text-ink-soft">
-    An SHF08 shaft holder, taken from a 3D model to a drawing with a hatched section,
-    dimensions, fits and geometric tolerances. Checked by the fabrication pipeline
-    and plotted by Musa CAD 0.10.0.
-  </p>
-  <figure class="mt-8 overflow-hidden rounded-2xl border border-line-strong bg-white">
-    <a href={`${base}examples/shf08_shaft_holder.pdf`} aria-label="Open the SHF08 shaft holder PDF">
-      <img src={`${base}examples/shf08_shaft_holder.svg`} width="842" height="595" loading="lazy" decoding="async"
-        alt="SHF08 shaft holder with a front view, section A-A, mounting holes, clamp slot, dimensions, datum A and machining notes. No title block."
-        class="block h-auto w-full" />
-    </a>
-    <figcaption class="border-t border-line bg-paper-2 px-5 py-3 text-sm text-ink-soft">
-      Editable geometry and annotations, printed by Musa CAD. Download the drawing to try it on Windows, Linux or Mac.
-    </figcaption>
-  </figure>
-  <p class="mt-3 text-sm text-ink-soft">
-    Model: SHF08, <a class="underline" href="https://github.com/FreeCAD/FreeCAD-library/tree/master/Mechanical%20Parts/Mountings/SHF08">FreeCAD Parts Library</a>,
-    <a class="underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
-    Views and annotations added for this drawing example.
-  </p>
-  <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-ink">
-    <a class="underline underline-offset-4" href={`${base}examples/shf08_shaft_holder.musa`} download>Download the drawing</a>
-    <a class="underline underline-offset-4" href={`${base}examples/shf08_shaft_holder.pdf`}>Open the PDF</a>
-    <a class="underline underline-offset-4" href="https://wiki.musacad.org/scripting/shf08-shaft-holder/">See the Python example</a>
+<section aria-labelledby="machining-example" class="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+  <div class="flex flex-col gap-4 rounded-2xl border border-line-strong bg-paper-2 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 id="machining-example" class="font-display text-xl font-semibold">See a complete drawing</h2>
+      <p class="mt-2 max-w-2xl text-ink-soft">An SHF08 shaft holder with dimensions, a section view and machining notes.</p>
+    </div>
+    <a href={`${WIKI_URL}scripting/shf08-shaft-holder/`} class="shrink-0 text-sm font-medium text-ink underline underline-offset-4">View the example in the wiki →</a>
   </div>
 </section>

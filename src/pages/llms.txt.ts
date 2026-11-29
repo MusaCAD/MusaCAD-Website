@@ -13,6 +13,7 @@ import {
   PLATFORM_SUPPORT,
   REPO_URL,
   ROADMAP_URL,
+  WIKI_URL,
 } from '../data/site';
 
 /**
@@ -60,6 +61,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Documentation',
     '',
+    `- [Documentation wiki](${WIKI_URL}): getting started, user manual, command reference and examples`,
     `- [GitHub organization](${ORG_URL}): the app, this website and related repositories`,
     `- [Source code](${REPO_URL})`,
     `- [Commands and shortcuts](${COMMANDS_URL})`,
