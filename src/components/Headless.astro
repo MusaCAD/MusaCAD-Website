@@ -1,0 +1,51 @@
+---
+// HEADLESS USE, id="headless": Musa CAD in scripts, scheduled jobs and CI.
+import SectionHeading from './SectionHeading.astro';
+import { WIKI_URL } from '../data/site';
+
+const recipes = [
+  {
+    title: 'Print a whole folder',
+    body: 'Every drawing to PDF, overnight or on demand.',
+    code: 'for f in *.dxf; do\n  musacad --plot "$f" "${f%.dxf}.pdf" \\\n    --paper A3 --landscape --fit\ndone',
+  },
+  {
+    title: 'Check drawings in CI',
+    body: 'The exit code stops the build when a drawing has a problem.',
+    code: 'steps:\n  - run: musacad --check part.dxf --lines\n\n# 0  fine\n# 4  text overlaps or leaves the frame',
+  },
+  {
+    title: 'Read the report from code',
+    body: 'JSON with each problem, its text and its position.',
+    code: '$ musacad --check part.musa --json\n{\n  "texts": 20,\n  "problems_found": 0,\n  "problems": []\n}',
+  },
+];
+---
+
+<section id="headless" class="scroll-mt-[var(--nav-h)] border-y border-line bg-panel">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+    <SectionHeading class="!max-w-3xl" titleHtml="Runs where there is no screen">
+      <p class="mt-4 text-lg text-ink-soft">
+        The app you draw in is also a command. Use it from Python, a shell script or a build
+        server, with no display, no license server and no seat to pay for.
+      </p>
+    </SectionHeading>
+    <ul class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        recipes.map((r) => (
+          <li class="grid min-w-0 gap-0 overflow-hidden lg:row-span-2 lg:grid-rows-subgrid rounded-xl border border-line-strong bg-paper-2">
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-ink">{r.title}</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">{r.body}</p>
+            </div>
+            <pre class="overflow-x-auto border-t border-line bg-paper px-6 py-5 font-mono text-[0.8rem] leading-6 text-ink" tabindex="0" aria-label={r.title}><code>{r.code}</code></pre>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-ink-soft">
+      It reads <code class="font-mono text-[0.9em] text-ink">.musa</code> and DXF files.
+      <a href={`${WIKI_URL}scripting/command-line/`} class="font-medium text-ink underline decoration-accent/50 underline-offset-[3px] hover:text-accent-press">All options and exit codes</a>
+    </p>
+  </div>
+</section>

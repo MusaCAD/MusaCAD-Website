@@ -1,41 +1,24 @@
 ---
-// SCREENSHOTS — the app itself, captured from release builds (no mock-ups).
-// One featured shot plus five, each with real alt text and a caption. WebP at
-// 500/1000px with explicit dimensions, lazy below the fold.
+// SCREENSHOTS: the app with real drawings, big enough to read. Taken by the app itself.
 import SectionHeading from './SectionHeading.astro';
-import { SCREENSHOTS } from '../data/screenshots';
+import Shot from './Shot.astro';
+import { SHEETS, WINDOW } from '../data/screenshots';
+
+const half = '(min-width: 1024px) 600px, (min-width: 640px) 95vw, 140vw';
 ---
 
-<section id="screenshots" class="mx-auto max-w-7xl scroll-mt-[var(--nav-h)] px-5 py-24 sm:px-8 sm:py-28">
-  <SectionHeading eyebrow="SEE IT WORK" titleHtml='Real drawings, <span class="text-brand">drawn in Musa CAD.</span>'>
+<section id="screenshots" class="mx-auto max-w-7xl scroll-mt-[var(--nav-h)] px-5 py-20 sm:px-8 sm:py-24">
+  <SectionHeading class="!max-w-3xl" titleHtml="Made for finished drawings">
     <p class="mt-4 text-lg text-ink-soft">
-      Every picture here is the app itself, captured from a release build — a house plan, a
-      machined flange, a construction detail. No mock-ups.
+      Sections, fits, tolerances, hatches, title blocks: what a workshop or a building site needs on
+      the sheet. Select a picture to see it at full size.
     </p>
   </SectionHeading>
-
-  <ul class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-    {
-      SCREENSHOTS.map((s, i) => (
-        <li class:list={[i === 0 && 'md:col-span-2 lg:row-span-2']}>
-          <figure class="crop-frame h-full overflow-hidden rounded-2xl border border-line-strong bg-paper-2 shadow-[0_24px_60px_-40px_rgba(20,24,30,0.45)]">
-            <img
-              src={s.src}
-              srcset={`${s.srcSmall} 500w, ${s.src} 1000w`}
-              sizes={i === 0 ? '(min-width: 1024px) 800px, (min-width: 768px) 90vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 45vw, 100vw'}
-              alt={s.alt}
-              width={s.width}
-              height={s.height}
-              loading="lazy"
-              decoding="async"
-              class="block h-auto w-full bg-[#1b1f24]"
-            />
-            <figcaption class="border-t border-line bg-panel px-4 py-2.5 font-mono text-xs leading-relaxed text-ink-faint">
-              {s.caption}
-            </figcaption>
-          </figure>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="mt-10 grid items-start gap-6 lg:grid-cols-2">
+    <Shot class="lg:col-span-2" picture={WINDOW.mechanical} sizes="(min-width: 1280px) 1216px, (min-width: 640px) 95vw, 140vw" />
+    <Shot picture={SHEETS.housing} sizes="(min-width: 1024px) 600px, 95vw" windowShape />
+    <Shot picture={WINDOW.section} sizes={half} />
+    <Shot picture={WINDOW.command} sizes={half} />
+    <Shot picture={WINDOW.dynamic} sizes={half} />
+  </div>
 </section>

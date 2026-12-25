@@ -3,7 +3,7 @@
 #
 #   scripts/make-images.sh [path/to/musa_cad]
 #
-# • screenshots/*.webp   ← <engine>/assets/screenshots/*.png (500 and 1000px wide)
+# • screenshots/*.webp   ← <engine>/assets/screenshots/*.png (and its sheets/, three widths each)
 # • icon-512.png         ← musacad_logo.svg, transparent
 # • icon-maskable-512.png← musacad_logo.svg on the paper ground, inside the
 #                           maskable safe zone (Android crops to a circle)
@@ -22,17 +22,23 @@ shoot() { # html-file width height out.png
     --window-size="$2,$3" --screenshot="$4" "file://$(realpath "$1")" 2>/dev/null
 }
 
-# Screenshots: two widths, WebP.
+# The window at 800, 1280 and 2560px, the plotted sheets at 600, 1200 and 1754px, WebP.
+# Files of pictures that no longer exist go away.
+rm -f public/screenshots/*.webp
 node -e '
   const sharp = require("sharp"), fs = require("fs"), path = require("path");
   const [src, out] = process.argv.slice(1);
-  (async () => {
-    for (const f of fs.readdirSync(src).filter((f) => f.endsWith(".png"))) {
-      const name = path.basename(f, ".png");
-      for (const w of [500, 1000])
-        await sharp(path.join(src, f)).resize({ width: w }).webp({ quality: 82, effort: 6 })
+  const run = async (dir, prefix, widths, quality) => {
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".png"))) {
+      const name = prefix + path.basename(f, ".png");
+      for (const w of widths)
+        await sharp(path.join(dir, f)).resize({ width: w }).webp({ quality, effort: 6 })
           .toFile(path.join(out, `${name}-${w}.webp`));
     }
+  };
+  (async () => {
+    await run(src, "", [800, 1280, 2560], 86);
+    await run(path.join(src, "sheets"), "sheet-", [600, 1200, 1754], 80);
   })();
 ' "$ENGINE/assets/screenshots" public/screenshots
 

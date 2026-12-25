@@ -8,6 +8,7 @@ import {
   CONTACT_EMAIL,
   ISSUES_URL,
   REPO_URL,
+  WIKI_URL,
 } from './site';
 
 export interface Faq {
@@ -76,6 +77,11 @@ export const FAQS: Faq[] = [
     question: 'How do I update Musa CAD?',
     answer:
       'Musa CAD shows an update icon beside command search when a new version is out. On Windows, the Update window downloads, checks and installs it for you. From Flathub, it updates along with your other apps. For the AppImage and on macOS, download the new file.',
+  },
+  {
+    id: 'ai',
+    question: 'Can AI make drawings with Musa CAD?',
+    answer: `Yes. A Musa CAD drawing is a plain text file, so an AI coding tool can write one, or write a script that makes many. It then runs <code>musacad --check</code> to find problems and <code>musacad --plot</code> to make the PDF. Musa CAD has no AI inside and sends nothing anywhere: you use the AI tool you prefer. Review each sheet before you use it. <a href="${WIKI_URL}scripting/ai-workflows/">How to set it up</a>.`,
   },
   {
     id: 'scripting',
