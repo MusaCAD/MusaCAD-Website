@@ -69,7 +69,7 @@ export const FAQS: Faq[] = [
     id: 'privacy',
     question: 'Does Musa CAD collect any data?',
     answer:
-      "No. There's no telemetry, no analytics, no crash reporting and no account, and your drawings never leave your computer. The one thing it does on its own is look for a new version, at most once a day: a single request to GitHub (or to Flathub, for the Flatpak) that sends nothing but the request itself. You can switch it off in Options (<code>OP</code>). <a href=\"/privacy/\">The privacy policy</a> has the details.",
+      "No. There's no telemetry, no analytics and no account, and your drawings never leave your computer. If Musa CAD crashes, it saves a report on your computer and never sends it. The one thing it does on its own is look for a new version, at most once a day: a single request to GitHub (or to Flathub, for the Flatpak) that sends nothing but the request itself. You can switch it off in Options (<code>OP</code>). <a href=\"/privacy/\">The privacy policy</a> has the details.",
   },
   {
     id: 'updates',
