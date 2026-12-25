@@ -2,7 +2,8 @@
 // PRIVACY POLICY — for musacad.org and the Musa CAD application. Every statement
 // here is checked against the code: the site (src/scripts/github-live.ts is its
 // only network call and sessionStorage its only storage) and the engine
-// (src/ui/update_checker.cpp, update_installer.cpp, dwg_installer.cpp).
+// (src/ui/update_checker.cpp, update_installer.cpp, dwg_installer.cpp,
+// src/core/crash_report.cpp, src/core/io/drawing_lock.cpp).
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { CONTACT_EMAIL, MAINTAINER } from '../data/site';
@@ -11,7 +12,7 @@ const title = 'Privacy Policy — Musa CAD App and Website';
 const description =
   'Musa CAD has no telemetry, no analytics and no account, and the website sets no cookies. What the app and musacad.org do send, to whom, and how to turn it off.';
 const crumbs = [{ name: 'Privacy policy', path: '/privacy/' }];
-const UPDATED = '2026-10-04';
+const UPDATED = '2026-12-25';
 const base = import.meta.env.BASE_URL;
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
@@ -36,11 +37,45 @@ const mail = `mailto:${CONTACT_EMAIL}`;
     <h2 id="app">The Musa CAD application</h2>
     <h3 id="app-nothing">What it doesn’t do</h3>
     <p>
-      Musa CAD has no account, no sign-in, no telemetry, no usage analytics, no crash reporting
-      and no ads. It never uploads your drawings. Its settings — your preferences, where your DWG
-      converter is installed, when it last looked for updates — are kept in an ordinary settings
-      file on your computer.
+      Musa CAD has no account, no sign-in, no telemetry, no usage analytics and no
+      ads. It never uploads your drawings, and it never sends crash reports.
     </p>
+
+    <h3 id="local-files">What it keeps on your computer</h3>
+    <ul>
+      <li>
+        <strong>Settings.</strong> Your preferences, where your DWG converter is installed and
+        when Musa CAD last looked for updates, in an ordinary settings file.
+      </li>
+      <li>
+        <strong>Automatic saves.</strong> Copies of drawings with unsaved changes, so you can get
+        them back after a crash. They’re removed when you save or close the drawing.
+      </li>
+      <li>
+        <strong>Crash reports.</strong> If Musa CAD stops unexpectedly, it writes a report with
+        the version, your system and graphics driver, the drawing’s file name, where in the
+        program it stopped, and the last lines of the command line. Those lines can hold text you
+        typed, points you picked and the names of files and folders. The drawing itself isn’t in
+        the report. The report stays on your computer unless you share it, for example by
+        attaching it to a public issue on GitHub, so read it first.
+      </li>
+    </ul>
+
+    <h3 id="shared-files">What others can see in shared folders and files</h3>
+    <ul>
+      <li>
+        <strong>Who has a drawing open.</strong> In versions after 0.11.0, a small hidden file
+        sits beside a drawing while you have it open. It holds your user name and your
+        computer’s name, so that others who use the same folder can see who has the drawing open.
+        It’s removed when you close the drawing. After a crash it can stay until the drawing is
+        opened again. The Flatpak doesn’t write it, unless you gave it
+        access to the folder.
+      </li>
+      <li>
+        <strong>The drawing.</strong> It holds what you put in it, with its properties, the paths
+        of its references, and your login name if you added it as a field.
+      </li>
+    </ul>
 
     <h3 id="update-check">The update check</h3>
     <p>
