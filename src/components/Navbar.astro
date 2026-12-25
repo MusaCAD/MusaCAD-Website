@@ -18,6 +18,7 @@ const onHome = path === base || path === base.slice(0, -1) || path === '/';
 const sect = (hash: string) => (onHome ? hash : `${base}${hash}`);
 
 const links = [
+  { label: 'AI workflow', href: sect('#ai') },
   { label: 'Features', href: sect('#features') },
   { label: 'Download', href: `${base}download/` },
   { label: 'AutoCAD alternative', href: `${base}autocad-alternative/` },

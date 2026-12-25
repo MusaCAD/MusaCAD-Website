@@ -27,6 +27,7 @@ const CONTRIBUTORS_URL = `${REPO_URL}/blob/main/CONTRIBUTORS.md`;
 const principles = [
   ['Free, for everyone', 'No price, no subscription, no account and no license key. Free software under the LGPL.'],
   ['Your habits, not mine', "AutoCAD's ribbon, command line, prompts and shortcuts, so years of muscle memory still count."],
+  ['Open to scripts and AI', 'Drawings are plain text and the program runs from the command line, so your own tools can draft, check and print with it.'],
   ['Your drawings stay yours', 'No telemetry, no analytics, no cloud. Drawings never leave your computer.'],
   ['Fast because it should be', 'Multi-threaded and GPU-accelerated, so a large drawing pans, zooms and edits without a stutter.'],
 ];
@@ -48,7 +49,7 @@ const principles = [
       <dl class="mt-6 grid gap-4 sm:grid-cols-2">
         {
           principles.map(([term, detail]) => (
-            <div class="rounded-2xl border border-line bg-paper-2 p-5">
+            <div class="rounded-2xl sm:last:odd:col-span-2 border border-line bg-paper-2 p-5">
               <dt class="font-display text-lg font-semibold text-ink">{term}</dt>
               <dd class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">{detail}</dd>
             </div>

@@ -84,7 +84,7 @@ export const GPU_REQUIREMENT = 'Graphics drivers with OpenGL 4.1';
  * real tag comes from the API. Keep it roughly current, but it is not the
  * source of truth.
  */
-export const FALLBACK_RELEASE = 'v0.10.0';
+export const FALLBACK_RELEASE = 'v0.11.0';
 
 /* ========================================================================== */
 /* Release model                                                              */

@@ -39,7 +39,7 @@ export const OG_IMAGE = {
   path: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Musa CAD — free, open-source 2D CAD with AutoCAD-style commands, shown drafting a house plan',
+  alt: 'Musa CAD: draw it yourself, or let your AI draft it. Free, open-source 2D CAD, shown with the floor plan of a house',
 };
 
 /** The drafting features, as the Flathub listing states them. */
@@ -54,6 +54,7 @@ export const FEATURE_LIST = [
   'AutoCAD-style ribbon, command line, prompts and keyboard shortcuts',
   'Several drawings open at once in tabs',
   'Headless command line to check drawings and plot them to PDF in scripts and CI',
+  'Plain-text drawing format that scripts and AI tools can write directly',
 ];
 
 export const KEYWORDS = [
@@ -70,6 +71,9 @@ export const KEYWORDS = [
   'CAD for Windows',
   'CAD for Mac',
   'CAD for Apple silicon',
+  'AI CAD drawing',
+  'headless CAD',
+  'CAD automation',
 ];
 
 type Node = Record<string, unknown>;
@@ -114,7 +118,8 @@ export function siteGraph(catalog: Catalog): Node[] {
       description:
         'Musa CAD is a free, open-source 2D CAD application for technical, architectural and ' +
         "engineering drawings. It follows AutoCAD's ribbon, command line, prompts and shortcuts, " +
-        'reads and writes DXF, opens and saves DWG through the free ODA File Converter, and runs ' +
+        'reads and writes DXF, and opens and saves DWG through the free ODA File Converter. AI tools ' +
+        'and scripts can write its plain-text drawings, check them and plot them to PDF without a window. It runs ' +
         'on Windows, Linux and macOS on Apple silicon.',
       applicationCategory: 'DesignApplication',
       applicationSubCategory: '2D computer-aided design (CAD) and drafting',

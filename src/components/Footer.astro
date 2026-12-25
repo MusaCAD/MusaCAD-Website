@@ -23,6 +23,8 @@ const onHome = path === base || path === base.slice(0, -1) || path === '/';
 const sect = (hash: string) => (onHome ? hash : `${base}${hash}`);
 
 const product = [
+  { label: 'AI workflow', href: sect('#ai') },
+  { label: 'Scripts and CI', href: sect('#headless') },
   { label: 'Features', href: sect('#features') },
   { label: 'Screenshots', href: sect('#screenshots') },
   { label: 'Download', href: `${base}download/` },
@@ -78,10 +80,10 @@ const company = [
         </a>
 
         <p class="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-ink-faint">
-          CAD that moves at 144 Hz.
+          Draw it, or have it drawn.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-          Free, open-source 2D CAD with AutoCAD’s commands, ribbon and shortcuts.
+          Free, open-source 2D CAD with AutoCAD’s commands, for you, your scripts and your AI tools.
           For Windows, Linux and Mac.
         </p>
       </div>

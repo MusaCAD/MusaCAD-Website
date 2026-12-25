@@ -1,57 +1,91 @@
 /**
- * The product screenshots, taken by the app itself from real drawings
- * (tools/screenshots in the engine repo). Alt text describes what's on screen;
- * the caption says why it matters. Regenerate the files with scripts/make-images.sh.
+ * The pictures of the app and of sheets it plotted. Both come from the engine
+ * repository (tools/screenshots): the app takes its own pictures of real drawings, and
+ * the sheets are its PDF output. Regenerate the files with scripts/make-images.sh.
  */
-export interface Screenshot {
-  /** 1000px-wide WebP, the full-size image. */
-  src: string;
-  /** 500px-wide WebP for small screens. */
-  srcSmall: string;
+export interface Picture {
+  /** The same picture at growing widths, WebP. */
+  sources: { src: string; width: number }[];
   width: number;
   height: number;
   alt: string;
   caption: string;
+  /** Phones show a closer crop, so the drawing stays readable: which part of the picture to keep. */
+  focus?: string;
 }
 
-const shot = (name: string, alt: string, caption: string): Screenshot => ({
-  src: `/screenshots/${name}-1000.webp`,
-  srcSmall: `/screenshots/${name}-500.webp`,
-  width: 1000,
-  height: 700,
+const files = (name: string, widths: number[]) =>
+  widths.map((width) => ({ src: `/screenshots/${name}-${width}.webp`, width }));
+
+/** The whole window, 1280 x 800 at double resolution. */
+const window_ = (name: string, focus: string, alt: string, caption: string): Picture => ({
+  sources: files(name, [800, 1280, 2560]),
+  width: 1280,
+  height: 800,
+  focus,
   alt,
   caption,
 });
 
-export const SCREENSHOTS: Screenshot[] = [
-  shot(
+/** A plotted sheet, landscape. */
+const sheet = (name: string, alt: string, caption: string): Picture => ({
+  sources: files(name, [600, 1200, 1754]),
+  width: 1754,
+  height: 1240,
+  alt,
+  caption,
+});
+
+export const WINDOW = {
+  overview: window_(
     'overview',
-    "The Musa CAD window: the ribbon, three drawings in tabs, a house plan with an exterior wall selected, and the Properties palette showing the wall's layer and width",
-    'The ribbon, drawing tabs and Properties palette, with a wall of a house plan selected.',
+    'object-left',
+    "The Musa CAD window: the ribbon, three drawings in tabs, the floor plan of a two-bedroom house with an outside wall selected, and the Properties palette showing the wall's layer",
+    'A floor plan in Musa CAD, with a wall selected and its properties beside it.',
   ),
-  shot(
-    'command-entry',
-    'REC typed at the cursor on a house plan, with RECTANG and RECTANGLE offered below it',
-    'Commands typed at the cursor, their matches offered as you type.',
-  ),
-  shot(
-    'dynamic-input',
-    'A wide polyline being drawn from the house, its length and angle at the cursor and polar tracking holding it to 45 degrees',
-    'Dynamic input: length and angle at the cursor, polar tracking holding 45°.',
-  ),
-  shot(
-    'architectural-plan',
-    'A house floor plan with its south elevation and a room schedule',
-    'A house plan with its south elevation and room schedule.',
-  ),
-  shot(
+  mechanical: window_(
     'mechanical-detail',
-    'A dimensioned flange with section A-A, a bolt circle and geometric tolerances',
-    'A dimensioned flange with a section view and geometric tolerances.',
+    'object-center',
+    'A bearing housing in Musa CAD: front view, hatched section A-A, dimensions with fits, position and runout tolerances, notes and a title block',
+    'A bearing housing: section, fits, geometric tolerances and a title block.',
   ),
-  shot(
+  section: window_(
     'hatch-section',
-    'The Hatch Editor tab over a wall and strip-footing construction detail',
-    'The Hatch Editor on a wall and footing construction detail.',
+    'object-center',
+    'The Hatch Editor tab open over a section of a cavity wall on its footing, with each material labelled',
+    'A wall section, with the Hatch Editor open for the blockwork.',
   ),
-];
+  command: window_(
+    'command-entry',
+    'object-center',
+    'REC typed at the cursor on a floor plan, with RECTANG and RECTANGLE offered below it',
+    'Type a command anywhere. The matches appear at the cursor.',
+  ),
+  dynamic: window_(
+    'dynamic-input',
+    'object-right',
+    'A wide polyline being drawn beside a house, with its length and a 45 degree angle at the cursor',
+    'Length and angle at the cursor, with polar tracking holding 45°.',
+  ),
+};
+
+const flange = (name: string, what: string) =>
+  sheet(
+    `sheet-${name}`,
+    `The plotted sheet of plate flange ${name.toUpperCase()}: ${what}, section A-A, dimensions and a title block with the mass`,
+    `${name.toUpperCase()}: ${what}`,
+  );
+
+export const SHEETS = {
+  housing: sheet(
+    'sheet-bearing-housing',
+    'The bearing housing plotted in black on an A3 sheet, with front view, section A-A, tolerances, notes and title block',
+    'The same drawing plotted to an A3 PDF.',
+  ),
+  flanges: [
+    flange('fl-025', 'four 14 mm holes'),
+    flange('fl-050', 'four 18 mm holes'),
+    flange('fl-080', 'eight 18 mm holes on 160 mm'),
+    flange('fl-100', 'eight 18 mm holes on 180 mm'),
+  ],
+};

@@ -1,9 +1,9 @@
 # Musa CAD — Marketing Website
 
-The marketing site for **[Musa CAD](https://github.com/MusaCAD/MusaCAD)** — a
-high-performance, multi-threaded 2D CAD engine in modern C++23. Built to feel
-like the engine it advertises: light, precise, and fast, with scroll-driven CAD
-geometry that draws, snaps, and renders in real time.
+The marketing site for **[Musa CAD](https://github.com/MusaCAD/MusaCAD)** — free,
+open-source 2D CAD. The home page leads with what sets it apart: AI tools and scripts
+can draft with it and check their own work, it runs without a window, and people who know
+AutoCAD can draw in it straight away.
 
 Live target domain: **musacad.org**
 
@@ -17,7 +17,6 @@ Live target domain: **musacad.org**
 | Styling        | [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite`, with a custom design-token layer (`src/styles/global.css`) |
 | Scroll engine  | [Lenis](https://github.com/darkroomengineering/lenis) smooth scroll  |
 | Animation      | [GSAP](https://gsap.com) + ScrollTrigger (scroll-driven sequences)  |
-| Hero canvas    | [Three.js](https://threejs.org) (code-split, lazy-loaded)           |
 | Fonts          | Self-hosted variable fonts (Space Grotesk / Inter / JetBrains Mono) via Fontsource |
 
 Everything is **static** — no backend, no runtime services. The only runtime
@@ -69,7 +68,7 @@ public/
   icon-192.png            # transparent mark used inline in the navbar + footer
   favicon*.png            # 32/48px favicons, transparent
   musacad_mark.png        # the old share card, kept for links already shared
-  screenshots/*.webp      # product screenshots, 500 and 1000px (generated)
+  screenshots/*.webp      # pictures of the app and of plotted sheets, three widths each (generated)
   .well-known/            # Flathub domain verification — keep it
 scripts/
   make-images.sh          # regenerate screenshots, icons and the share card
@@ -80,10 +79,14 @@ src/
     Page.astro            # Base + navbar + <main> + footer, for every page but home
   components/
     Navbar.astro          # sticky glass nav + live GitHub star count
-    Hero.astro            # the <h1>, CTAs, interactive CAD viewport
-    Screenshots.astro     # the product screenshots
+    Hero.astro            # the <h1>, the headline, the download and a large picture of the app
+    Workflow.astro        # the AI workflow, from a request to a checked sheet (#ai)
+    Headless.astro        # scripts, CI and the JSON report (#headless)
+    Shot.astro            # one picture with its sizes, caption and full-size link
+    Screenshots.astro     # the app and its plotted sheets (#screenshots)
     Drafting.astro        # what a drafter can do (owns #features)
-    Features.astro        # engine internals ("What's inside", #engine)
+    Trust.astro           # free, open source, stable, fast, private (#why)
+    GetStarted.astro      # the download and the first guides (#download)
     DownloadCTA.astro     # OS-aware download button + "other downloads" line
     FlatpakPanel.astro    # the Flathub commands with copy buttons
     PageHeader.astro      # breadcrumb, eyebrow, <h1> and lede for content pages
@@ -104,8 +107,6 @@ src/
     .well-known/security.txt.ts  # RFC 9116 security contact
   scripts/
     smooth-scroll.ts      # Lenis <-> GSAP ScrollTrigger integration
-    hero-canvas.ts        # Three.js CAD drawing (draws on load, snap markers, parallax)
-    three-lite.ts         # the slice of three.js the canvas uses
     github-live.ts        # runtime refresh of stars / release tag / download links
     clipboard.ts          # copy-to-clipboard with a fallback for older browsers
   data/
@@ -137,8 +138,7 @@ and come in two strengths:
 The logo's orange measures 3.5:1 on the paper ground: fine for large type, short
 of the 4.5:1 that small text and white-on-orange buttons need. So display type and
 decoration keep the logo's exact hue, and everything a visitor has to read or
-press uses the deeper shade. The Three.js canvases read `--accent` and
-`--accent-2`, which point at the bright values.
+press uses the deeper shade.
 
 If the mark ever changes again, re-sample `--color-brand` and the navy from the
 SVG, recompute the AA shades for 4.5:1 on white, paper and panel, and run
@@ -151,7 +151,8 @@ SVG, recompute the AA shades for 4.5:1 on white, paper and panel, and run
 Every page is built to be understood without running JavaScript:
 
 - **One `<h1>` per page** that says what the page is about. On the home page it's
-  "Free, open-source AutoCAD alternative"; the 144 Hz slogan is display text.
+  "Musa CAD: free, open-source 2D CAD and AutoCAD alternative"; the headline below it is
+  display text.
 - **Self-referencing canonical URLs**, full Open Graph and Twitter tags, and a
   1200×630 share card (`public/og-image.png`).
 - **Structured data** (schema.org JSON-LD, [`src/data/seo.ts`](src/data/seo.ts)):
@@ -176,7 +177,7 @@ What the site says about platforms comes from `PLATFORM_SUPPORT` in
 scripts/make-images.sh ../musa_cad   # path to the engine checkout
 ```
 
-Rebuilds the WebP screenshots from the engine's `assets/screenshots/`, the 512px
+Rebuilds the WebP pictures from the engine's `assets/screenshots/`, the 512px
 icons from the logo, and the share card from `scripts/og-image.html`. Needs
 Chrome or Chromium and `npm ci`.
 

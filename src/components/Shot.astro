@@ -1,0 +1,37 @@
+---
+// One picture from the app or a plotted sheet, in a frame, with a link to the full size.
+import type { Picture } from '../data/screenshots';
+
+interface Props {
+  picture: Picture;
+  /** The `sizes` attribute: how wide the picture is shown. */
+  sizes: string;
+  /** Load it at once (the picture at the top of a page). */
+  eager?: boolean;
+  caption?: boolean;
+  /** Fit a sheet into the shape of a window picture, to line up with one beside it. */
+  windowShape?: boolean;
+  class?: string;
+}
+const { picture: p, sizes, eager = false, caption = true, windowShape = false, class: cls = '' } = Astro.props;
+const largest = p.sources[p.sources.length - 1];
+const middle = p.sources[Math.min(1, p.sources.length - 1)];
+---
+
+<figure class:list={['overflow-hidden rounded-xl border border-line-strong bg-paper-2 shadow-[0_24px_60px_-40px_rgba(20,24,30,0.5)]', cls]}>
+  <a href={largest.src} target="_blank" rel="noopener" class="block" aria-label={`Open full size: ${p.caption}`}>
+    <img
+      src={middle.src}
+      srcset={p.sources.map((s) => `${s.src} ${s.width}w`).join(', ')}
+      sizes={sizes}
+      alt={p.alt}
+      width={p.width}
+      height={p.height}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+      class:list={['block w-full', p.focus ? `aspect-[11/10] object-cover sm:aspect-auto sm:h-auto ${p.focus}` : 'h-auto', windowShape && 'bg-white lg:aspect-[16/10] lg:object-contain']}
+    />
+  </a>
+  {caption && <figcaption class="border-t border-line bg-panel px-4 py-3 text-sm leading-relaxed text-ink-soft">{p.caption}</figcaption>}
+</figure>

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SCREENSHOTS } from '../data/screenshots';
+import { SHEETS, WINDOW } from '../data/screenshots';
 
 /**
  * Every page in src/pages, discovered rather than listed by hand, so a new page
@@ -19,8 +19,8 @@ export const GET: APIRoute = ({ site }) => {
   const urls = pages.map((path) => {
     const images =
       path === ''
-        ? SCREENSHOTS.map(
-            (s) =>
+        ? [...Object.values(WINDOW), SHEETS.housing, ...SHEETS.flanges].map(
+            ({ sources: [, s] }) =>
               `\n    <image:image><image:loc>${esc(abs(s.src.replace(/^\//, '')))}</image:loc></image:image>`,
           ).join('')
         : '';

@@ -5,7 +5,8 @@
 // to what Autodesk publishes.
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { SCREENSHOTS } from '../data/screenshots';
+import Shot from '../components/Shot.astro';
+import { WINDOW } from '../data/screenshots';
 import { AUTOCAD_CONFIG_URL, COMMANDS_URL, ROADMAP_URL } from '../data/site';
 
 const title = 'Free AutoCAD Alternative for 2D Drafting — Musa CAD';
@@ -76,12 +77,11 @@ const rows: [string, string, string][] = [
 
 const notYet = [
   ['3D', 'Musa CAD is for 2D drafting. If your work is 3D modeling, it isn’t the tool for that.'],
-  ['AutoLISP, VBA and plug-ins', 'There is no AutoLISP or plug-in API. The headless command line can check and plot drawings in scripts and CI.'],
+  ['AutoLISP, VBA and plug-ins', 'There is no AutoLISP or plug-in API. Scripts and AI tools can write drawings as plain text files, and the headless command line checks and plots them.'],
   ['Every last option', 'Most draw, modify and annotate commands follow AutoCAD option for option; some settings are still on the list. The roadmap and the AutoCAD settings catalog say exactly which.'],
   ['DWG without a converter', 'DWG needs the free ODA File Converter (or LibreDWG). It runs as a separate program, which keeps Musa CAD free of closed code.'],
 ];
 
-const shot = SCREENSHOTS[1]; // command entry at the cursor
 ---
 
 <Page {title} {description} {crumbs}>
@@ -98,13 +98,7 @@ const shot = SCREENSHOTS[1]; // command entry at the cursor
       <a href={`${base}download/`} class="btn btn-accent px-5 py-3 text-[0.97rem]">Download Musa CAD — free</a>
       <a href="#compare" class="btn btn-ghost px-5 py-3 text-[0.97rem]">See the comparison</a>
     </div>
-    <figure class="crop-frame mx-auto mt-12 max-w-[1000px] overflow-hidden rounded-2xl border border-line-strong bg-paper-2 shadow-[0_30px_80px_-40px_rgba(20,24,30,0.4)]">
-      <picture>
-        <source type="image/webp" srcset={`${shot.srcSmall} 500w, ${shot.src} 1000w`} sizes="(min-width: 1048px) 1000px, 100vw" />
-        <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} class="block h-auto w-full" fetchpriority="high" />
-      </picture>
-      <figcaption class="border-t border-line bg-panel px-4 py-2.5 font-mono text-xs text-ink-faint">{shot.caption}</figcaption>
-    </figure>
+    <Shot class="mx-auto mt-12 max-w-[1100px]" picture={WINDOW.command} sizes="(min-width: 1160px) 1100px, 95vw" eager />
   </div>
 
   <!-- ============================ carries over ============================ -->
