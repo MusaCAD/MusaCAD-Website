@@ -5,7 +5,7 @@
 // Rendered on a deep brand-navy block with a faint blueprint grid detail so it
 // reads as the page's final, premium sign-off.
 import { getSnapshot } from '../data/github';
-import { REPO_URL, RELEASES_URL, LICENSE, formatStars } from '../data/site';
+import { REPO_URL, RELEASES_URL, TRANSLATE_URL, LICENSE, formatStars } from '../data/site';
 
 // Build-time values; `scripts/github-live.ts` refreshes both in the browser
 // through the [data-gh-stars] / [data-gh-tag] hooks.
@@ -54,7 +54,8 @@ const { stars, catalog } = await getSnapshot();
       <!-- intro copy -->
       <p data-c-reveal class="mx-auto mt-5 max-w-xl text-lg text-grid">
         Musa CAD is free software under the
-        <span class="text-paper">{LICENSE}</span> license. Report what is missing, translate it,
+        <span class="text-paper">{LICENSE}</span> license. Report what is missing,
+        <a href={TRANSLATE_URL} target="_blank" rel="noopener" class="text-paper underline underline-offset-4 hover:text-brand">translate it into your language</a>,
         send a fix, or just tell a colleague. Every bit helps.
       </p>
 
