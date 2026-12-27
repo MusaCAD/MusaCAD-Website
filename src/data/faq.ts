@@ -7,6 +7,7 @@ import {
   CLI_URL,
   CONTACT_EMAIL,
   ISSUES_URL,
+  TRANSLATE_URL,
   REPO_URL,
   WIKI_URL,
 } from './site';
@@ -92,6 +93,11 @@ export const FAQS: Faq[] = [
     id: 'bugs',
     question: "I found a bug, or a command I need is missing. Where do I say so?",
     answer: `On <a href="${ISSUES_URL}">the issue tracker on GitHub</a> — what you did, what you expected, and the drawing if you can share it. For anything private, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`,
+  },
+  {
+    id: 'translate',
+    question: 'Can I translate Musa CAD into my language?',
+    answer: `Yes, in your browser <a href="${TRANSLATE_URL}">on Weblate</a>. Spanish came first and corrections are welcome. If your language isn't there yet, start it from the same page. New translations come with the next release.`,
   },
   {
     id: 'support',

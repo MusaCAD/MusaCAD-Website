@@ -33,6 +33,7 @@ export const RELEASES_API = `${REPO_API}/releases?per_page=${RELEASE_LOOKBACK}`;
 export const WIKI_URL = 'https://wiki.musacad.org/';
 export const ARCHITECTURE_URL = `${REPO_URL}/blob/main/docs/ARCHITECTURE.md`;
 export const BUILD_URL = `${REPO_URL}/blob/main/docs/BUILD.md`;
+export const TRANSLATE_URL = 'https://hosted.weblate.org/projects/musacad/musacad/';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 /** GitHub's private vulnerability reporting for the app repository. */
 export const SECURITY_REPORT_URL = `${REPO_URL}/security/advisories/new`;
