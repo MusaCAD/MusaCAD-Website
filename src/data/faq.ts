@@ -41,7 +41,22 @@ export const FAQS: Faq[] = [
     id: 'autocad',
     question: 'Is Musa CAD a good AutoCAD alternative?',
     answer:
-      "For 2D drafting, that's exactly what it's for. It follows AutoCAD's ribbon, command line, prompts and shortcuts, so <code>L</code> draws a line, <code>TR</code> trims and F8 is ortho. It doesn't do 3D, and there's no AutoLISP. <a href=\"/autocad-alternative/\">What carries over, and what doesn't yet</a>.",
+      "For 2D drafting, that's exactly what it's for. It follows AutoCAD's ribbon, command line, prompts and shortcuts, so <code>L</code> draws a line, <code>TR</code> trims and F8 is ortho. Dynamic blocks, parametric constraints and annotative objects are there too. It doesn't do 3D, and AutoLISP isn't in a release yet. <a href=\"/autocad-alternative/\">What carries over, and what doesn't yet</a>.",
+  },
+  {
+    id: 'dynamic-blocks',
+    question: 'Does Musa CAD have dynamic blocks?',
+    answer: `Yes, since version 0.12.0. In the Block Editor you add parameters and actions, so a block can stretch, move, scale, rotate, flip or array by its grips, or switch between visibility states. Each reference keeps its own values. They are kept in Musa CAD's own files; a DXF or DWG file gets each reference as it looks. <a href="${WIKI_URL}user-manual/organising/#dynamic-blocks">How dynamic blocks work</a>.`,
+  },
+  {
+    id: 'constraints',
+    question: 'Does Musa CAD have parametric constraints?',
+    answer: `Yes, since version 0.12.0. Geometric constraints keep lines parallel, circles concentric or points together, and a dimension can drive the drawing with a value or an expression such as <code>width/2</code>. <a href="${WIKI_URL}reference/commands/geomconstraint/">GEOMCONSTRAINT</a> and the Parametric tab are where to start.`,
+  },
+  {
+    id: 'autolisp',
+    question: 'Can I run AutoLISP or install plug-ins?',
+    answer: `Not in the current release. I'm building both in the open: an AutoLISP interpreter, and modules that add commands and ribbon panels for one kind of work, such as mechanical drawings. Script files (<code>.scr</code>) and a Python module work today. <a href="${REPO_URL}">Follow the work on GitHub</a>.`,
   },
   {
     id: 'dwg',
@@ -59,7 +74,7 @@ export const FAQS: Faq[] = [
     id: 'three-d',
     question: 'Does Musa CAD do 3D?',
     answer:
-      "No. It's a 2D drafting application: plans, elevations, sections, details and schematics. The geometry kernel sits behind an interface that leaves room for 3D later, but it isn't on the near roadmap.",
+      "No. It's a 2D drafting application, for plans, elevations, sections, details and schematics, and it stays one. For 3D I suggest <a href=\"https://www.freecad.org/\">FreeCAD</a>, which is free and open source too. Drawings of its parts can be made in Musa CAD.",
   },
   {
     id: 'requirements',
