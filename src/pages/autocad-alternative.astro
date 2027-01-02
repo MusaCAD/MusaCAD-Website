@@ -47,6 +47,26 @@ const carryOver = [
     tag: 'LAYER · BLOCK · DIMSTYLE',
   },
   {
+    title: 'Dynamic blocks',
+    body: 'Parameters and actions in the Block Editor: move, stretch, scale, rotate, flip, array and visibility states. Each reference has its own grips and values in Properties.',
+    tag: 'BEDIT · BPARAMETER · BACTION',
+  },
+  {
+    title: 'Constraints and parameters',
+    body: 'Geometric constraints on the Parametric tab, dimensions that drive the drawing, and named parameters with expressions such as width/2.',
+    tag: 'GEOMCONSTRAINT · PARAMETERS',
+  },
+  {
+    title: 'Annotative objects',
+    body: 'Text, dimensions, leaders, tolerances, hatches and blocks keep one size on paper. Pick the annotation scale on the status bar, and each viewport shows them for its own.',
+    tag: 'CANNOSCALE',
+  },
+  {
+    title: 'Your scripts',
+    body: 'SCRIPT runs .scr files, with RESUME, RSCRIPT and DELAY. The same files run without a window from a terminal.',
+    tag: 'SCRIPT · musacad --script',
+  },
+  {
     title: 'Layouts and plotting',
     body: 'Paper space with viewports, and PLOT to a printer or to true vector PDF — from the app, or headless from the command line in a script.',
     tag: 'PLOT · Ctrl+P',
@@ -70,15 +90,20 @@ const rows: [string, string, string][] = [
   ['DXF', 'Read and write', 'Read and write'],
   ['DWG', 'Through the free ODA File Converter', 'Native'],
   ['2D drafting and annotation', 'Yes', 'Yes'],
+  ['Dynamic blocks', 'Yes', 'Yes'],
+  ['Geometric and dimensional constraints', 'Yes', 'Yes'],
+  ['Annotative objects', 'Yes, one scale for the drawing', 'Yes, a list of scales for each object'],
+  ['Script files (.scr)', 'Yes', 'Yes'],
+  ['AutoLISP and plug-ins', 'Not yet; both are being built', 'Yes'],
   ['3D modeling', 'No', 'Yes'],
-  ['AutoLISP and plug-ins', 'No', 'Yes'],
   ['Source code', 'Public on GitHub', 'Closed'],
 ];
 
 const notYet = [
-  ['3D', 'Musa CAD is for 2D drafting. If your work is 3D modeling, it isn’t the tool for that.'],
-  ['AutoLISP, VBA and plug-ins', 'There is no AutoLISP or plug-in API. Scripts and AI tools can write drawings as plain text files, and the headless command line checks and plots them.'],
+  ['3D', 'Musa CAD is for 2D drafting and stays that way. For 3D I suggest FreeCAD, which is free and open source too.'],
+  ['AutoLISP, VBA and plug-ins', 'None of these are in a release yet. I am building an AutoLISP interpreter, and modules that add commands and ribbon panels, with Mechanical and Architecture first. Today you can run .scr files, use the Python module, or write drawings as plain text and check and plot them without a window.'],
   ['Every last option', 'Most draw, modify and annotate commands follow AutoCAD option for option; some settings are still on the list. The roadmap and the AutoCAD settings catalog say exactly which.'],
+  ['Dynamic blocks in DWG and DXF', 'Musa CAD keeps dynamic blocks in its own .musa files. In a DXF or DWG file each reference has the shape it shows, without its parameters.'],
   ['DWG without a converter', 'DWG needs the free ODA File Converter (or LibreDWG). It runs as a separate program, which keeps Musa CAD free of closed code.'],
 ];
 
